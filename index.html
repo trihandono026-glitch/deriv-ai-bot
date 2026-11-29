@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>DERIV AI BOT V41</title>
+<title>DERIV AI BOT V42</title>
 <style>
 :root{--bg:#0b1020;--panel:#141c30;--panel2:#1a2540;--line:#2b3858;--txt:#edf2ff;--muted:#9aabc9;--green:#20c997;--red:#ff647c;--yellow:#ffc857;--blue:#6ea8fe}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a30);color:var(--txt);font:14px system-ui,Arial,sans-serif}header{padding:18px 16px;background:#111a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0}header small{color:var(--muted)}main{max-width:1050px;margin:auto;padding:14px;display:grid;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.panel h2{font-size:15px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:11px;border-radius:10px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select{width:100%;background:#0d1528;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:11px;font-size:14px;min-width:0}button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;color:#07101f;background:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.green{background:var(--green)}.red{background:var(--red)}.gray{background:#34415e;color:#fff}.yellow{background:var(--yellow)}.wide{width:100%}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#263452;color:#cfe0ff;font-size:11px}.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}.dot.on{background:var(--green)}.log{height:280px;overflow:auto;background:#080e1b;border:1px solid var(--line);border-radius:9px;padding:9px;font:11px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.trade-table{width:100%;border-collapse:collapse;font-size:12px}.history-scroll{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:9px}.history-scroll table{min-width:650px}.history-scroll thead{position:sticky;top:0;background:#141c30;z-index:1}.chart-wrap{height:230px;background:#080e1b;border:1px solid var(--line);border-radius:10px;padding:8px}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.trade-table th,.trade-table td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}.trade-table th{color:var(--muted)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.full{grid-column:1/-1}.dangerbox{border:1px solid #824052;background:#351c2b;padding:10px;border-radius:9px;color:#ffdce3;font-size:12px}.okbox{border:1px solid #246b58;background:#12382f;padding:10px;border-radius:9px;color:#c9ffeb;font-size:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{position:static}}
 </style>
 </head>
 <body>
-<header><h1>DERIV AI BOT V41</h1><small>Prediksi historis sampai expiry + perhitungan payout • Tick & menit • DEMO only</small></header>
+<header><h1>DERIV AI BOT V42</h1><small>Prediksi historis sampai expiry + perhitungan payout • Tick & menit • DEMO only</small></header>
 <main>
  <div class="panel">
   <div class="status"><span class="dot" id="connDot"></span><b id="connText">Belum terhubung</b><span class="pill" id="modePill">DEMO ONLY</span><span class="pill" id="botPill">BOT STOP</span><span class="pill" id="balancePill">Saldo: --</span></div>
@@ -46,7 +46,7 @@
   <div class="stats">
    <div class="stat"><span>Total trade</span><b id="total">0</b></div><div class="stat"><span>Kontrak aktif</span><b id="active">0</b></div><div class="stat"><span>WIN</span><b class="positive" id="wins">0</b></div><div class="stat"><span>LOSS</span><b class="negative" id="losses">0</b></div><div class="stat"><span>WIN RATE</span><b id="rate">0%</b></div><div class="stat"><span>Profit / Loss</span><b id="pnl">0.00</b></div>
   </div>
-  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V41 memeriksa peluang baru pada setiap interval dan mencegah pembukaan ulang dari sinyal yang sama persis.</p>
+  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V42 memeriksa peluang baru pada setiap interval dan mencegah pembukaan ulang dari sinyal yang sama persis.</p>
   <p class="hint" id="signalMonitor">Pemantauan sinyal: belum dimulai.</p>
  </section>
  <section class="panel">
@@ -65,7 +65,7 @@
  <section class="panel">
   <h2>7. Log aktivitas</h2><div class="log" id="logs"></div><div class="btnrow"><button class="gray" id="clearViewBtn">BERSIHKAN TAMPILAN LOG</button></div>
  </section>
- <div class="dangerbox">Peringatan risiko: strategi ini bukan jaminan profit. Skor adalah ukuran banyaknya konfirmasi teknis, bukan probabilitas menang. Versi ini sengaja menahan lebih banyak sinyal lemah. Bot mencoba mengevaluasi dan membuka kontrak sesuai jadwal entry, tetapi batas kontrak, batas rugi, proposal ditolak, data basi, atau koneksi dapat menahan transaksi. DEMO only; bukan jaminan profit.</div>
+ <div class="dangerbox">Peringatan risiko: strategi ini bukan jaminan profit. Probabilitas berasal dari pola historis pembanding dan tetap dapat meleset. Versi ini sengaja menahan lebih banyak sinyal lemah. Bot mencoba mengevaluasi dan membuka kontrak sesuai jadwal entry, tetapi batas kontrak, batas rugi, proposal ditolak, data basi, atau koneksi dapat menahan transaksi. DEMO only; bukan jaminan profit.</div>
 </main>
 <script>
 'use strict';
@@ -123,10 +123,10 @@ window.addEventListener('resize',drawPriceChart);
 
 function log(s){const line=now()+' | '+s;logsCache.unshift(line);if(logsCache.length>500)logsCache.length=500;$('logs').textContent=logsCache.join('\n');if(db)dbPut('logs',{id:Date.now()+Math.random(),line}).catch(()=>{});}
 function setConn(ok,msg){connected=ok;$('connDot').classList.toggle('on',ok);$('connText').textContent=msg;$('startBtn').disabled=!ok||sessionLocked;$('checkBtn').disabled=!ok;$('disconnectBtn').disabled=!ok}
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('DerivAIBotV23',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('trades'))d.createObjectStore('trades',{keyPath:'contract_id'});if(!d.objectStoreNames.contains('logs'))d.createObjectStore('logs',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'key'});};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function openDB(){if(db)return Promise.resolve(db);return new Promise((resolve,reject)=>{const r=indexedDB.open('DerivAIBotV23',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('trades'))d.createObjectStore('trades',{keyPath:'contract_id'});if(!d.objectStoreNames.contains('logs'))d.createObjectStore('logs',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'key'});};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
 function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
-function dbPut(name,obj){return new Promise((res,rej)=>{const r=store(name,'readwrite').put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
-function dbAll(name){return new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+async function dbPut(name,obj){if(!db)await openDB();return new Promise((res,rej)=>{const r=store(name,'readwrite').put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+async function dbAll(name){if(!db)await openDB();return new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
 async function restore(){await openDB();const meta=await new Promise((res,rej)=>{const r=store('meta').get('sessionStart');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(meta?.value)sessionStart=meta.value;else await dbPut('meta',{key:'sessionStart',value:sessionStart});const rows=await dbAll('trades');for(const t of rows)trades.set(String(t.contract_id),t);const logs=await dbAll('logs');logs.sort((a,b)=>b.id-a.id);logsCache=logs.slice(0,300).map(x=>x.line);$('logs').textContent=logsCache.join('\n');recalc();renderTrades();log('Jurnal dipulihkan: '+trades.size+' kontrak unik.')}
 function recalc(){const arr=[...trades.values()].filter(t=>(t.status==='won'||t.status==='lost'||t.status==='draw')&&Number(t.purchase_time||0)>=sessionStart);session.total=arr.length;session.wins=arr.filter(t=>t.status==='won').length;session.losses=arr.filter(t=>t.status==='lost').length;session.pnl=arr.reduce((a,t)=>a+(Number(t.profit)||0),0);$('total').textContent=session.total;$('wins').textContent=session.wins;$('losses').textContent=session.losses;$('rate').textContent=(session.total?session.wins/session.total*100:0).toFixed(1)+'%';$('pnl').textContent=session.pnl.toFixed(2);$('pnl').className=session.pnl>=0?'positive':'negative';$('active').textContent=activeContracts.size;}
 function renderTrades(){const arr=[...trades.values()].sort((a,b)=>(b.purchase_time||0)-(a.purchase_time||0)).slice(0,60);$('tradeRows').innerHTML=arr.length?arr.map(t=>`<tr><td>${esc(t.time||'-')}</td><td>${esc(t.symbol||'-')}</td><td>${esc(t.direction||'-')}</td><td>${t.status==='won'?'<span class="positive">WIN</span>':t.status==='lost'?'<span class="negative">LOSS</span>':t.status==='draw'?'DRAW':'AKTIF'}</td><td class="${Number(t.profit)>=0?'positive':'negative'}">${Number(t.profit||0).toFixed(2)}</td><td>${esc(String(t.contract_id))}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">Belum ada transaksi.</td></tr>'}
@@ -373,7 +373,7 @@ function analyze(cs){
 }
 
 async function getCandles(symbol,tf){
- const payload={ticks_history:symbol,count:150,end:'latest',style:'candles',granularity:Number(tf)*60};
+ const payload={ticks_history:symbol,count:1000,end:'latest',style:'candles',granularity:Number(tf)*60};
  let r;
  try{
   if(!publicWS||publicWS.readyState!==WebSocket.OPEN||!symbols.length)await connectPublic();
@@ -404,7 +404,7 @@ function featureVector(prices,end,windowSize=8){
  return rets.map(x=>x/sd);
 }
 function wilsonLower(p,n,z=1.28){if(!(n>0))return 0;const z2=z*z,den=1+z2/n,center=p+z2/(2*n),margin=z*Math.sqrt((p*(1-p)+z2/(4*n))/n);return Math.max(0,(center-margin)/den)}
-function forecastAnalog(prices,horizon,windowSize=8){
+function forecastAnalog(prices,horizon,windowSize=12){
  const arr=(prices||[]).map(Number).filter(x=>Number.isFinite(x)&&x>0),h=Math.max(1,Math.floor(Number(horizon)||1));
  if(arr.length<h+windowSize+35)return {available:false,reason:'Riwayat belum cukup untuk menguji hasil sampai expiry.',n:0};
  const current=featureVector(arr,arr.length-1,windowSize);if(!current)return {available:false,reason:'Pola harga terbaru belum dapat dinormalisasi.',n:0};
@@ -415,14 +415,16 @@ function forecastAnalog(prices,horizon,windowSize=8){
   candidates.push({i,d,call:arr[i+h]>arr[i],put:arr[i+h]<arr[i]});
  }
  candidates.sort((a,b)=>a.d-b.d);
- const chosen=[];for(const c of candidates){if(chosen.every(x=>Math.abs(x.i-c.i)>=h))chosen.push(c);if(chosen.length>=30)break;}
- if(chosen.length<10)return {available:false,reason:'Pola historis yang mirip terlalu sedikit.',n:chosen.length};
+ const chosen=[];for(const c of candidates){if(c.d>1.25)continue;
+  // Setiap analog harus terpisah dari jendela fitur DAN horizon hasil agar sampel tidak saling tumpang tindih.
+  if(chosen.every(x=>Math.abs(x.i-c.i)>=h+windowSize))chosen.push(c);if(chosen.length>=30)break;}
+ if(chosen.length<10)return {available:false,reason:'Pola historis yang cukup mirip dan tidak tumpang tindih terlalu sedikit.',n:chosen.length};
  const weights=chosen.map(x=>Math.exp(-Math.min(8,x.d)));const sw=weights.reduce((a,b)=>a+b,0),sw2=weights.reduce((a,b)=>a+b*b,0),nEff=sw*sw/sw2;
  const pCall=chosen.reduce((a,x,i)=>a+(x.call?weights[i]:0),0)/sw,pPut=chosen.reduce((a,x,i)=>a+(x.put?weights[i]:0),0)/sw;
  return {available:true,pCall,pPut,pFlat:Math.max(0,1-pCall-pPut),lowerCall:wilsonLower(pCall,nEff),lowerPut:wilsonLower(pPut,nEff),n:chosen.length,nEff,distance:chosen.reduce((a,x,i)=>a+x.d*weights[i],0)/sw};
 }
 async function getTickHistoryPrices(symbol){
- const r=await requestWithRetry(publicWS,{ticks_history:symbol,count:1200,end:'latest',style:'ticks'},{timeout:30000,retries:1,label:'RIWAYAT TICK '+symbol});
+ const r=await requestWithRetry(publicWS,{ticks_history:symbol,count:5000,end:'latest',style:'ticks'},{timeout:30000,retries:1,label:'RIWAYAT TICK '+symbol});
  const prices=r.history?.prices||r.prices||[];return prices.map(Number).filter(x=>Number.isFinite(x)&&x>0);
 }
 function calibrateForecastWithTrades(forecast,symbol,durationValue,durationUnit){
@@ -499,10 +501,10 @@ async function cycle(){
   const durationUnit=$('durationUnit').value;
   if(durationUnit==='t'){
    const prices=await getTickHistoryPrices(symbol);
-   forecast=forecastAnalog(prices,dur,8);
+   forecast=forecastAnalog(prices,dur,12);
   }else{
    const minuteCandles=tf===1?cs:await getCandles(symbol,1);
-   forecast=forecastAnalog(minuteCandles.map(c=>Number(c.close)),dur,8);
+   forecast=forecastAnalog(minuteCandles.map(c=>Number(c.close)),dur,12);
   }
   if(!botRunning||!connected||sessionLocked)return;
   stage='MEMINTA PROPOSAL CALL DAN PUT';
@@ -517,7 +519,7 @@ async function cycle(){
   waitEvaluations++;
   if(s.side==='WAIT'){signalWasWaiting=true;if(!waitSince)waitSince=Date.now();const waited=Math.floor((Date.now()-waitSince)/1000);$('signalMonitor').textContent=`Pemantauan: ${waitEvaluations} evaluasi | belum ada keunggulan peluang sampai expiry selama ${waited} detik.`;}
   else{waitSince=0;lastSignalAt=Date.now();$('signalMonitor').textContent=`Prediksi ${s.side} lolos perbandingan peluang dan payout pada ${now()}.`;}
-  log(`PREDIKSI ${symbol} | ${s.side}${fc} | CALL EV ${s.c?.ev?.toFixed(3)??'--'} | PUT EV ${s.p?.ev?.toFixed(3)??'--'} | legacy ${legacy.side} (${legacy.callScore??0}/${legacy.putScore??0}) | ${risk} | ${s.reason}`);
+  log(`PREDIKSI ${symbol} | ${s.side}${fc} | CALL EV ${s.c?.ev?.toFixed(3)??'--'} (ask/payout ${s.c?.ask?.toFixed(3)??'--'}/${s.c?.payout?.toFixed(3)??'--'}) | PUT EV ${s.p?.ev?.toFixed(3)??'--'} (ask/payout ${s.p?.ask?.toFixed(3)??'--'}/${s.p?.payout?.toFixed(3)??'--'}) | legacy ${legacy.side} (${legacy.callScore??0}/${legacy.putScore??0}) | ${risk} | ${s.reason}`);
   if(s.side==='WAIT'){log('ENTRY DITAHAN: belum ada keunggulan probabilitas yang cukup setelah memperhitungkan payout.');return;}
   const signalKey=`${symbol}|${s.side}|${latest}|${dur}${durationUnit}`;
   if(signalKey===lastEntrySignalKey&&!signalWasWaiting){log(`ENTRY DITAHAN ${symbol} ${s.side}: keputusan yang sama pada candle ini sudah pernah dieksekusi.`);return;}
@@ -547,6 +549,14 @@ async function cycle(){
    }
    if(!found){buyUnconfirmed=true;stopBot('Status BUY belum pasti; auto-entry dikunci untuk mencegah transaksi ganda. Periksa portfolio DEMO.');log('STATUS BUY BELUM PASTI. Auto-entry dikunci sampai status kontrak dipastikan.')}
    return;
+  }
+  if(!buy||typeof buy!=='object'||!buy.buy||typeof buy.buy!=='object'){
+   log('RESPONS BUY KOSONG/TIDAK VALID. Tidak ada pembelian ulang otomatis; status akan direkonsiliasi dari portfolio.');
+   const list=await refreshPortfolio();
+   if(!Array.isArray(list)){buyUnconfirmed=true;stopBot('Respons BUY kosong dan portfolio belum dapat diverifikasi. Periksa akun DEMO sebelum melanjutkan.');return;}
+   const candidate=list.find(x=>x.contract_id&&!knownBefore.has(String(x.contract_id))&&String(x.underlying||x.underlying_symbol||'')===String(symbol)&&String(x.contract_type||'').toUpperCase()===s.side);
+   if(!candidate){buyUnconfirmed=true;stopBot('Respons BUY kosong dan tidak ditemukan kontrak baru yang cocok. Status pembelian perlu diperiksa sebelum entry berikutnya.');return;}
+   buy={buy:{contract_id:candidate.contract_id,purchase_time:candidate.purchase_time}};
   }
   const c=buy.buy;
   if(!c?.contract_id)throw Error('Respons BUY tidak memiliki Contract ID');
