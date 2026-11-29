@@ -49,7 +49,7 @@
   <div class="stats">
    <div class="stat"><span>Total trade</span><b id="total">0</b></div><div class="stat"><span>Kontrak aktif</span><b id="active">0</b></div><div class="stat"><span>WIN</span><b class="positive" id="wins">0</b></div><div class="stat"><span>LOSS</span><b class="negative" id="losses">0</b></div><div class="stat"><span>WIN RATE</span><b id="rate">0%</b></div><div class="stat"><span>Profit / Loss</span><b id="pnl">0.00</b></div>
   </div>
-  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V50 menguji momentum harga mentah pada data historis dan membandingkannya dengan pembayaran kontrak.</p>
+  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V52 memindai seluruh instrumen yang kompatibel secara bergiliran dan menguji momentum harga mentah pada data historis dan membandingkannya dengan pembayaran kontrak.</p>
   <p class="hint" id="signalMonitor">Pemantauan sinyal: belum dimulai.</p>
  </section>
  <section class="panel">
@@ -57,7 +57,7 @@
   <div class="chart-meta" style="margin:0 0 8px"><span id="chartSymbol">Pilih instrumen untuk melihat grafik</span><b id="chartTf">Timeframe: --</b><span id="chartTime">Menunggu data candle...</span></div>
   <div class="chart-wrap"><canvas id="priceChart" aria-label="Grafik candlestick realtime"></canvas></div>
   <div class="chart-meta"><span id="chartOHLC">O: -- H: -- L: -- C: --</span><b id="chartPrice">Harga: --</b></div>
-  <p class="hint">Candle historis dimuat dari Deriv sesuai M1/M2/M5. Candle terakhir bergerak realtime mengikuti harga pasar. Timeframe ini hanya mengatur grafik. Kontrak menit diuji memakai candle M1; kontrak tick diuji memakai tick. Strategi V50 tidak memakai indikator teknikal.</p>
+  <p class="hint">Candle historis dimuat dari Deriv sesuai M1/M2/M5. Candle terakhir bergerak realtime mengikuti harga pasar. Timeframe ini hanya mengatur grafik. Kontrak menit diuji memakai candle M1; kontrak tick diuji memakai tick. Strategi V52 tidak memakai indikator teknikal.</p>
  </section>
  <section class="panel">
   <h2>6. Riwayat kontrak</h2>
@@ -68,7 +68,7 @@
  <section class="panel">
   <h2>7. Log aktivitas</h2><div class="log" id="logs"></div><div class="btnrow"><button class="gray" id="clearViewBtn">BERSIHKAN TAMPILAN LOG</button><p class="hint">Membersihkan layar saja. Jurnal log dan riwayat transaksi tersimpan tetap aman.</p></div>
  </section>
- <div class="dangerbox">Peringatan: hasil uji historis bukan jaminan hasil berikutnya. V50 memakai segmen data terbaru sebagai uji berurutan (out-of-sample), tidak mengklaim angka itu sebagai probabilitas pasti. Entry hanya dilakukan bila batas bawah hasil uji mengungguli titik impas berdasarkan payout proposal. DEMO only.</div>
+ <div class="dangerbox">Peringatan: hasil uji historis bukan jaminan hasil berikutnya. V52 memakai segmen data terbaru sebagai uji berurutan (out-of-sample), tidak mengklaim angka itu sebagai probabilitas pasti. Entry hanya dilakukan bila batas bawah hasil uji mengungguli titik impas berdasarkan payout proposal. DEMO only.</div>
 </main>
 <script>
 'use strict';
@@ -345,7 +345,7 @@ async function getCandles(symbol,tf){
  return closed;
 }
 function wilsonLower(p,n,z=1.64){if(!(n>0))return 0;const z2=z*z,den=1+z2/n,center=p+z2/(2*n),margin=z*Math.sqrt((p*(1-p)+z2/(4*n))/n);return Math.max(0,(center-margin)/den)}
-// V50: strategi harga mentah. Semua fitur dihitung hanya dari data sebelum titik entry.
+// V52: strategi harga mentah. Semua fitur dihitung hanya dari data sebelum titik entry.
 function priceActionAt(prices,end){
  const a=prices;if(end<60)return null;
  const ret=[];for(let i=end-59;i<=end;i++){const x=Number(a[i-1]),y=Number(a[i]);if(!(x>0&&y>0))return null;ret.push(Math.log(y/x));}
@@ -439,12 +439,12 @@ async function cycle(){
  if(cycleBusy){tickEvaluationQueued=true;return;}
  cycleBusy=true;
  let stage='PEMINDAIAN INSTRUMEN OTOMATIS';
- if($('instrumentMode')?.value==='auto'&&Date.now()-autoScanAt>20000){
+ if($('instrumentMode')?.value==='auto'&&Date.now()-autoScanAt>=6500){
   stage='PEMINDAIAN INSTRUMEN OTOMATIS';
   const allAutoSymbols=symbols.filter(x=>x&&x.symbol);const batchSize=Math.min(12,allAutoSymbols.length);const pool=Array.from({length:batchSize},(_,i)=>allAutoSymbols[(autoScanCursor+i)%allAutoSymbols.length]);autoScanCursor=(autoScanCursor+batchSize)%Math.max(1,allAutoSymbols.length);let best=null;
   for(const item of pool){if(!botRunning)break;try{let px;if($('durationUnit').value==='t')px=await getTickHistoryPrices(item.symbol);else px=(await getCandles(item.symbol,1)).map(c=>Number(c.close));const f=forecastPriceAction(px,Number($('duration').value));const side=f?.currentSignal?.side;if(!f?.available||!['CALL','PUT'].includes(side))continue;const rate=side==='CALL'?f.rateCall:f.ratePut;const lower=side==='CALL'?f.lowerCall:f.lowerPut;const score=lower+(rate-lower)*0.15;if(!best||score>best.score)best={symbol:item.symbol,score,side,rate,lower};}catch(e){log('AUTO SCAN '+item.symbol+' dilewati: '+e.message)}}
   autoScanAt=Date.now();if(best){autoScanSymbol=best.symbol;const previous=$('symbol').value;$('symbol').value=best.symbol;chosenSymbol=best.symbol;if(previous!==best.symbol){tickPrices=[];lastTickEpoch=0;lastTickQuote=0;tickHistoryLoaded=false;tickCycleCounter=0;lastCycleKey='';chartCandles=[];chartLastEpoch=0;drawPriceChart();loadChartHistory()}log('AUTO INSTRUMEN TERPILIH: '+best.symbol+' | arah '+best.side+' | hasil historis '+(best.rate*100).toFixed(1)+'% | batas bawah '+(best.lower*100).toFixed(1)+'%.');if($('durationUnit').value==='t')startTickSubscription()}
-  else{log('AUTO SCAN: batch '+Math.ceil(Math.min(12,allAutoSymbols.length))+' instrumen belum menemukan pemicu. Bot melanjutkan batch berikutnya otomatis.');cycleBusy=false;clearTimeout(autoScanRetryTimer);autoScanRetryTimer=setTimeout(()=>{if(botRunning&&$('instrumentMode').value==='auto')cycle()},7000);return;}
+  else{const checked=Math.min(12,allAutoSymbols.length);const from=autoScanCursor===0?allAutoSymbols.length:Math.min(autoScanCursor,allAutoSymbols.length);log('AUTO SCAN BERLANJUT: '+checked+' instrumen diperiksa pada bagian ini; progres daftar '+from+'/'+allAutoSymbols.length+'. Semua instrumen yang mendukung kontrak pilihan akan diperiksa bergiliran. Bot otomatis lanjut ke bagian berikutnya.');cycleBusy=false;clearTimeout(autoScanRetryTimer);autoScanRetryTimer=setTimeout(()=>{if(botRunning&&$('instrumentMode').value==='auto')cycle()},7000);return;}
  }
  const symbol=$('symbol').value;if(!symbol){cycleBusy=false;return;}
  const tf=Number($('timeframe').value),dur=Number($('duration').value),stake=Number($('stake').value),max=Math.max(1,Math.min(10,Number($('maxActive').value)||1));
