@@ -2,17 +2,17 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>DERIV AI BOT V58</title>
+<title>DERIV AI BOT V59</title>
 <style>
 :root{--bg:#0b1020;--panel:#141c30;--panel2:#1a2540;--line:#2b3858;--txt:#edf2ff;--muted:#9aabc9;--green:#20c997;--red:#ff647c;--yellow:#ffc857;--blue:#6ea8fe}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a30);color:var(--txt);font:14px system-ui,Arial,sans-serif}header{padding:18px 16px;background:#111a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}h1{font-size:20px;margin:0}header small{color:var(--muted)}main{max-width:1050px;margin:auto;padding:14px;display:grid;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.panel h2{font-size:15px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:11px;border-radius:10px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select{width:100%;background:#0d1528;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:11px;font-size:14px;min-width:0}button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;color:#07101f;background:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.green{background:var(--green)}.red{background:var(--red)}.gray{background:#34415e;color:#fff}.yellow{background:var(--yellow)}.wide{width:100%}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#263452;color:#cfe0ff;font-size:11px}.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}.dot.on{background:var(--green)}.log{height:280px;overflow:auto;background:#080e1b;border:1px solid var(--line);border-radius:9px;padding:9px;font:11px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.trade-table{width:100%;border-collapse:collapse;font-size:12px}.history-scroll{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:9px}.history-scroll table{min-width:650px}.history-scroll thead{position:sticky;top:0;background:#141c30;z-index:1}.chart-wrap{height:230px;background:#080e1b;border:1px solid var(--line);border-radius:10px;padding:8px}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.trade-table th,.trade-table td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}.trade-table th{color:var(--muted)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.full{grid-column:1/-1}.dangerbox{border:1px solid #824052;background:#351c2b;padding:10px;border-radius:9px;color:#ffdce3;font-size:12px}.okbox{border:1px solid #246b58;background:#12382f;padding:10px;border-radius:9px;color:#c9ffeb;font-size:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{position:static}}
 </style>
 </head>
 <body>
-<header><h1>DERIV AI BOT V58</h1><small>Price Action • Auto/Manual Instrument • Early Sell / Fixed Expiry • DEMO only</small></header>
+<header><h1>DERIV AI BOT V59</h1><small>Price Action • Auto/Manual Instrument • Early Sell / Fixed Expiry • DEMO only</small></header>
 <main>
  <div class="panel">
   <div class="status"><span class="dot" id="connDot"></span><b id="connText">Belum terhubung</b><span class="pill" id="modePill">DEMO ONLY</span><span class="pill" id="botPill">BOT STOP</span><span class="pill" id="balancePill">Saldo: --</span></div>
-  <p class="hint">V58 ADAPTIVE STRATEGY LAB: momentum, mean-reversion, breakout, dan acceleration dipilih dari 60% data awal lalu diverifikasi pada 40% data berikutnya. Entry hanya jika EV uji luar positif setelah payout. DEMO only.</p>
+  <p class="hint">V59 WALK-FORWARD EDGE ENGINE: empat strategi diuji kronologis; entry memakai batas bawah statistik uji luar dan payout proposal aktual. Pemantauan sinyal berjalan setiap tick. DEMO only.</p>
  </div>
  <div class="grid">
   <section class="panel">
@@ -49,7 +49,7 @@
   <div class="stats">
    <div class="stat"><span>Total trade</span><b id="total">0</b></div><div class="stat"><span>Kontrak aktif</span><b id="active">0</b></div><div class="stat"><span>WIN</span><b class="positive" id="wins">0</b></div><div class="stat"><span>LOSS</span><b class="negative" id="losses">0</b></div><div class="stat"><span>WIN RATE</span><b id="rate">0%</b></div><div class="stat"><span>Profit / Loss</span><b id="pnl">0.00</b></div>
   </div>
-  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V58 membandingkan empat keluarga strategi dan memeriksa nilai harapan bersih pada data luar sampel.</p>
+  <p class="hint" id="signalText" style="margin-top:12px">Belum ada analisis. V59 membandingkan hasil uji luar secara kronologis dan memakai EV konservatif setelah payout.</p>
   <p class="hint" id="signalMonitor">Pemantauan sinyal: belum dimulai.</p>
  </section>
  <section class="panel">
@@ -68,7 +68,7 @@
  <section class="panel">
   <h2>7. Log aktivitas</h2><div class="log" id="logs"></div><div class="btnrow"><button class="gray" id="clearViewBtn">BERSIHKAN TAMPILAN LOG</button><p class="hint">Membersihkan layar saja. Jurnal log dan riwayat transaksi tersimpan tetap aman.</p></div>
  </section>
- <div class="dangerbox">Peringatan: hasil uji historis bukan jaminan hasil berikutnya. V58 menguji momentum, mean-reversion, breakout, dan acceleration secara terpisah; hanya strategi dengan EV uji luar positif yang boleh membuka kontrak demo. Uji hanya di akun DEMO. Setiap tick bukan jaminan profit dan transaksi tetap dibatasi oleh jumlah kontrak aktif serta validitas proposal Deriv.</div>
+ <div class="dangerbox">Peringatan: hasil uji historis bukan jaminan hasil berikutnya. V59 menguji momentum, mean-reversion, breakout, dan acceleration secara terpisah; entry hanya jika EV konservatif uji luar positif setelah payout aktual. Uji hanya di akun DEMO. Setiap tick bukan jaminan profit dan transaksi tetap dibatasi oleh jumlah kontrak aktif serta validitas proposal Deriv.</div>
 </main>
 <script>
 'use strict';
@@ -339,7 +339,7 @@ async function getCandles(symbol,tf){
  return closed;
 }
 function wilsonLower(p,n,z=1.64){if(!(n>0))return 0;const z2=z*z,den=1+z2/n,center=p+z2/(2*n),margin=z*Math.sqrt((p*(1-p)+z2/(4*n))/n);return Math.max(0,(center-margin)/den)}
-// Legacy signal is retained only as a lightweight auto-scan trigger; V58 strategy selection is used for actual entry.
+// Legacy signal is retained only as a lightweight auto-scan trigger; V59 strategy selection is used for actual entry.
 function emaAt(a,end,period){
  const start=Math.max(0,end-period*4+1);let v=Number(a[start]);
  if(!(v>0))return NaN;const k=2/(period+1);
@@ -371,7 +371,7 @@ function priceActionAt(prices,end){
   return {side:'PUT',rsi,ema5:e5,ema13:e13,up:upCount,down:downCount,reason:'EMA5 di bawah EMA13 + pantulan selesai + tembus low lokal'};
  return {side:'WAIT',rsi,ema5:e5,ema13:e13,reason:'Menunggu trend mikro, pullback, dan pemicu lanjutan searah'};
 }
-// V58: pemilihan strategi berbasis data. Empat keluarga strategi diuji terpisah:
+// V59: pemilihan strategi berbasis data dan batas bawah EV. Empat keluarga strategi diuji terpisah:
 // momentum, mean-reversion, breakout, dan acceleration. Parameter tidak dipilih dari segmen uji.
 function v58Signal(prices,end,kind){
  const a=prices, q=Number(a[end]); if(end<30||!(q>0))return null;
@@ -420,7 +420,8 @@ function forecastPriceAction(prices,horizon){
  }
  for(let i=Math.max(35,testStart);i+h<a.length;i+=step){for(const side of ['CALL','PUT']){const m=selected[side];if(!m)continue;const s=v58Signal(a,i,m.kind);if(!s||s.side!==side)continue;const r=test[m.kind+'|'+side];r.n++;if(side==='CALL'?a[i+h]>a[i]:a[i+h]<a[i])r.w++;}}
  const stats={};
- for(const side of ['CALL','PUT']){const m=selected[side];if(!m)continue;const r=test[m.kind+'|'+side];stats[side]={kind:m.kind,trainN:m.train.n,trainRate:m.train.w/m.train.n,n:r.n,w:r.w,rate:r.n?r.w/r.n:0,lower:r.n?wilsonLower(r.w/r.n,r.n,1.0):0};}
+ // Batas bawah Wilson satu sisi 90% untuk mengurangi sinyal positif palsu dari sampel kecil.
+ for(const side of ['CALL','PUT']){const m=selected[side];if(!m)continue;const r=test[m.kind+'|'+side];stats[side]={kind:m.kind,trainN:m.train.n,trainRate:m.train.w/m.train.n,n:r.n,w:r.w,rate:r.n?r.w/r.n:0,lower:r.n?wilsonLower(r.w/r.n,r.n,1.28):0};}
  let current=null;
  for(const side of ['CALL','PUT']){const m=selected[side];if(!m)continue;const sig=v58Signal(a,a.length-1,m.kind);if(sig&&sig.side===side){const st=stats[side];if(!current||((st?.lower||0)>(stats[current.side]?.lower||0)))current={...sig,...st};}}
  const c=stats.CALL||{},p=stats.PUT||{};
@@ -430,12 +431,15 @@ function decideFromForecast(forecast,callProposal,putProposal,stake){
  const sig=forecast?.currentSignal,side=sig?.side;
  if(side!=='CALL'&&side!=='PUT')return {side:'WAIT',reason:sig?.reason||'Belum ada pemicu strategi terpilih.',risk:'MENUNGGU PEMICU',forecast};
  const proposal=side==='CALL'?callProposal:putProposal;
- const cost=Number(proposal?.ask_price??stake),gross=Number(proposal?.payout);
+ const cost=Number(proposal?.ask_price),gross=Number(proposal?.payout);
  if(!(proposal?.id&&cost>0&&gross>cost))return {side:'WAIT',reason:`Proposal ${side} tidak valid atau durasi tidak tersedia.`,risk:'PROPOSAL TIDAK VALID',forecast};
- const n=Number(sig.n||0),rate=Number(sig.rate||0),breakeven=cost/gross,ev=rate*gross-cost;
- if(n<8)return {side:'WAIT',reason:`Strategi ${sig.kind} belum punya sampel uji luar (${n}/8).`,risk:'BUKTI BELUM CUKUP',forecast,expectedValue:ev};
- if(!(ev>0))return {side:'WAIT',reason:`Strategi ${sig.kind} masih negatif pada uji luar: EV ${ev.toFixed(3)} per stake; perlu strategi lain.`,risk:'STRATEGI NEGATIF',forecast,expectedValue:ev};
- return {side,score:0,risk:'EV UJI LUAR POSITIF',reason:`${sig.kind}: ${sig.reason}; uji luar ${sig.w}/${n} (${(rate*100).toFixed(1)}%), impas ${(breakeven*100).toFixed(1)}%, EV +${ev.toFixed(3)} per stake.`,forecast,expectedValue:ev};
+ const n=Number(sig.n||0),rate=Number(sig.rate||0),lower=Number(sig.lower||0),breakeven=cost/gross;
+ // Gunakan probabilitas konservatif (batas bawah statistik), bukan win-rate mentah.
+ const conservativeEV=lower*gross-cost;
+ const observedEV=rate*gross-cost;
+ if(n<15)return {side:'WAIT',reason:`Strategi ${sig.kind} belum cukup bukti uji luar (${n}/15 sampel). Sinyal tetap dipantau setiap tick.`,risk:'SAMPEL BELUM CUKUP',forecast,expectedValue:conservativeEV};
+ if(!(conservativeEV>0))return {side:'WAIT',reason:`${sig.kind}: win-rate ${ (rate*100).toFixed(1)}%, tetapi batas bawah statistik ${(lower*100).toFixed(1)}% belum melewati impas ${(breakeven*100).toFixed(1)}%. EV konservatif ${conservativeEV.toFixed(3)}.`,risk:'EDGE BELUM TERBUKTI',forecast,expectedValue:conservativeEV};
+ return {side,score:0,risk:'EV KONSERVATIF POSITIF',reason:`${sig.kind}: ${sig.reason}; uji luar ${sig.w}/${n} (${(rate*100).toFixed(1)}%), batas bawah ${(lower*100).toFixed(1)}%, impas ${(breakeven*100).toFixed(1)}%, EV konservatif +${conservativeEV.toFixed(3)} (EV mentah ${observedEV.toFixed(3)}).`,forecast,expectedValue:conservativeEV};
 }
 async function checkProposal(symbol,side,stake,duration,fast=false){const unit=$('durationUnit')?.value||'m',key=[symbol,side,duration,unit].join('|');const cached=proposalEligibilityCache.get(key);if(cached&&Date.now()-cached.at<60000&&!cached.ok)throw Error(cached.error||'Durasi sebelumnya ditolak Deriv');const payload={proposal:1,amount:stake,basis:'stake',contract_type:side,currency:window.accountCurrency||'USD',duration:Number(duration),duration_unit:unit,underlying_symbol:symbol};let p;try{p=fast?await waitResponse(tradeWS,payload,7000):await requestWithRetry(tradeWS,payload,{timeout:12000,retries:1,label:'PROPOSAL '+side+' '+symbol});if(!p.proposal?.id)throw Error('Proposal tidak mengembalikan ID');return p.proposal}catch(e){const msg=e.message||String(e);if(/TradingDurationNotAllowed|Trading is not offered for this duration|ContractValidation/i.test(msg))proposalEligibilityCache.set(key,{at:Date.now(),ok:false,error:msg});throw e}}
 async function checkSelected(){const symbol=$('symbol').value;if(!symbol){alert('Pilih instrumen.');return}const dur=$('duration').value,unit=$('durationUnit').value,stake=Number($('stake').value);const label=unit==='t'?'tick':'menit';const results=[];for(const side of ['CALL','PUT']){try{const a=await checkProposal(symbol,side,stake,dur);results.push(side+' tersedia (ask '+(a.ask_price??'-')+')');log('PROPOSAL '+side+' TERSEDIA: '+symbol+' '+dur+' '+label+'.')}catch(e){results.push(side+' tidak tersedia: '+e.message);log('PROPOSAL '+side+' GAGAL '+symbol+': '+e.message)}}alert('Pemeriksaan proposal '+symbol+' | '+dur+' '+label+'\n'+results.join('\n'))}
@@ -556,7 +560,7 @@ async function cycle(){
   $('signalText').textContent=`${symbol} | ${s.side} | ${s.reason}${fc}`;
   waitEvaluations++;
   if(s.side==='WAIT'){signalWasWaiting=true;if(!waitSince)waitSince=Date.now();const waited=Math.floor((Date.now()-waitSince)/1000);$('signalMonitor').textContent=`Pemantauan: ${waitEvaluations} evaluasi | belum ada keunggulan bersih yang lolos uji (${waited} detik).`;}
-  else{waitSince=0;lastSignalAt=Date.now();$('signalMonitor').textContent=`Strategi ${s.forecast?.currentSignal?.kind||'-'} | EV uji luar ${Number(s.expectedValue||0).toFixed(3)} per stake | ${now()}.`;}
+  else{waitSince=0;lastSignalAt=Date.now();$('signalMonitor').textContent=`Strategi ${s.forecast?.currentSignal?.kind||'-'} | EV konservatif ${Number(s.expectedValue||0).toFixed(3)} per stake | ${now()}.`;}
   const uiKey=s.side+'|'+risk+'|'+(s.forecast?.currentSignal?.kind||'')+'|'+(s.reason||'').slice(0,70);if(uiKey!==lastUiLogKey||Date.now()-lastUiLogAt>=12000){log(`ANALISIS ${symbol} | ${s.side}${fc} | ${risk} | ${s.reason}`);lastUiLogKey=uiKey;lastUiLogAt=Date.now();}
   if(s.side==='WAIT')return;
   stage='MENGGUNAKAN PROPOSAL '+s.side;
@@ -636,7 +640,7 @@ function startBot(){
 function scheduleReconnect(){clearTimeout(reconnectTimer);if(reconnectInProgress)return;reconnectTimer=setTimeout(async()=>{if(!botRunning||reconnectInProgress)return;reconnectInProgress=true;log('Mencoba reconnect akun DEMO...');try{await connectAll();if(botRunning){log('Akun tersambung kembali. Evaluasi otomatis dilanjutkan langsung.');cycle().finally(()=>{if(botRunning)scheduleNextCycle()})}}catch(e){log('RECONNECT AKUN GAGAL: '+e.message)}finally{reconnectInProgress=false;if(botRunning&&(!tradeWS||tradeWS.readyState!==WebSocket.OPEN))scheduleReconnect()}},5000)}
 function disconnect(){stopBot('Koneksi diputus manual.');clearInterval(heartbeatTimer);clearTimeout(reconnectTimer);clearTimeout(autoScanRetryTimer);try{tradeWS?.close();publicWS?.close()}catch{}setConn(false,'Terputus');$('connectBtn').disabled=false;$('connectBtn').textContent='HUBUNGKAN DEMO';window.demoAccountId=null;}
 async function resetSession(){if(!confirm('Reset statistik sesi dan buka kunci batas rugi? Jurnal historis tidak dihapus.'))return;sessionLocked=false;sessionStart=Math.floor(Date.now()/1000);await dbPut('meta',{key:'sessionStart',value:sessionStart});session={wins:0,losses:0,pnl:0,total:0};$('lockNotice').classList.add('hidden');$('startBtn').disabled=!connected;log('Statistik sesi direset. Jurnal historis tetap disimpan.');}
-function exportCSV(){const arr=[...trades.values()];const rows=[['contract_id','time','symbol','direction','status','profit','stake','score'],...arr.map(t=>[t.contract_id,t.time,t.symbol,t.direction,t.status,t.profit,t.stake??'',t.score??''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='deriv-v57-riwayat.csv';a.click();URL.revokeObjectURL(a.href)}
+function exportCSV(){const arr=[...trades.values()];const rows=[['contract_id','time','symbol','direction','status','profit','stake','score'],...arr.map(t=>[t.contract_id,t.time,t.symbol,t.direction,t.status,t.profit,t.stake??'',t.score??''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='deriv-v59-riwayat.csv';a.click();URL.revokeObjectURL(a.href)}
 $('connectBtn').onclick=connectAll;$('disconnectBtn').onclick=disconnect;$('startBtn').onclick=startBot;$('stopBtn').onclick=()=>stopBot();$('checkBtn').onclick=checkSelected;$('resetBtn').onclick=resetSession;$('exportBtn').onclick=exportCSV;$('clearViewBtn').onclick=()=>{$('logs').textContent='';logsCache=[]};$('instrumentMode').onchange=()=>{const auto=$('instrumentMode').value==='auto';$('symbol').disabled=auto||!connected;if(auto){autoScanAt=0;if(!botRunning)$('symbol').value='';log('MODE OTOMATIS: bot akan meminta stream tick seluruh instrumen aktif dan memilih kandidat terbaik yang memicu CALL/PUT.')}else{clearTimeout(autoScanRetryTimer);log('MODE MANUAL: bot hanya memakai instrumen yang dipilih.')}};$('symbol').onchange=()=>{chosenSymbol=$('symbol').value;autoScanAt=0;candles=[];lastCycleKey='';tickSubSymbol='';tickCounter=0;tickPrices=[];lastTickEpoch=0;lastTickQuote=0;tickHistoryLoaded=false;chartCandles=[];chartLastEpoch=0;$('chartSymbol').textContent=chosenSymbol||'Pilih instrumen untuk melihat grafik';$('chartTf').textContent='Timeframe: M'+$('timeframe').value;$('chartPrice').textContent='Harga: --';$('chartOHLC').textContent='O: -- H: -- L: -- C: --';$('chartTime').textContent='Memuat data candle...';drawPriceChart();if(chosenSymbol){loadChartHistory();startTickSubscription()}if($('instrumentMode').value==='manual')log('Instrumen dipilih: '+chosenSymbol+'. Grafik candlestick dan analisis memakai instrumen ini saja.')};$('timeframe').onchange=()=>{lastCycleKey='';chartCandles=[];chartLastEpoch=0;drawPriceChart();if($('symbol').value)loadChartHistory();$('chartTf').textContent='Timeframe: M'+$('timeframe').value;log('Timeframe analisis dan grafik diubah ke M'+$('timeframe').value+'. Durasi kontrak dan jadwal entry tidak berubah.');};
 $('durationUnit').onchange=()=>{proposalEligibilityCache.clear();preApprovedProposal=null;preApprovedSide='';const v=$('durationUnit').value;$('duration').innerHTML=v==='t'?'<option value="5">5 tick</option><option value="10">10 tick</option><option value="20">20 tick</option><option value="30">30 tick</option><option value="50">50 tick</option><option value="100">100 tick</option>':'<option value="1">1 menit</option><option value="2">2 menit</option><option value="5">5 menit</option>';log('Satuan durasi kontrak: '+(v==='t'?'tick':'menit')+'.')};
 $('duration').onchange=()=>{proposalEligibilityCache.clear();preApprovedProposal=null;preApprovedSide='';};$('entryUnit').onchange=()=>{tickCounter=0;lastCycleKey='';log('Batas siklus diubah menjadi '+$('entryInterval').value+' '+($('entryUnit').value==='t'?'tick':'menit')+'. Evaluasi tetap berjalan setiap tick/menit.');if(botRunning)scheduleNextCycle()};
